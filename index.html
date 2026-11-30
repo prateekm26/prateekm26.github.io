@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prateek Maurya Portfolio</title>
+<meta name="description" content="Prateek Kumar Maurya, Senior Flutter Developer building production apps for Android, iOS and macOS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  professional, confident, recruiter-friendly: a polished personal site
+   IDEA   an app store listing: the developer as a shipped product, screens of real projects
+   PICTURE a fan of device frames (phones + a macOS window) showing stylised screens of Myweb, Adapt Aware and Fitearn
+   COLOUR Flutter blue #02569B field, sky #13B9FD support, coral #FF6F59 accent; white body, night #0b1520
+   TYPE   Plus Jakarta Sans 800 display + Inter text
+   LAYOUT laptop: name + contacts left, devices right in a full-bleed blue band; phone: name, devices, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1520);--ink:light-dark(#0d1b2a,#e8f0f8);--mute:light-dark(#4a5b6d,#9fb2c4);--line:light-dark(#dbe5ee,#1f3245);--panel:light-dark(#f3f8fc,#112233);--blue:#02569B;--sky:#13B9FD;--coral:#FF6F59;--deep:light-dark(#02569B,#033a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--deep) 94%,transparent);backdrop-filter:blur(8px);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font:800 18px "Plus Jakarta Sans",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--sky);color:var(--blue);font-style:normal;font-size:15px}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:15px;padding:8px 10px;border-radius:8px;opacity:.9}
+.links a:hover{background:rgba(255,255,255,.12);opacity:1}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:12px;font:600 15px Inter,sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.btn.pri{background:var(--coral);color:#fff}
+.btn.ghost{border-color:rgba(255,255,255,.45);color:#fff;background:transparent}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.btn svg{width:18px;height:18px;flex:none}
+/* hero */
+.hero{background:var(--deep);color:#fff;padding-top:clamp(36px,5vw,72px);padding-bottom:0;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:end}
+.intro{padding-bottom:clamp(40px,5vw,80px)}
+.avail{display:inline-flex;align-items:center;gap:8px;font-size:14px;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:99px;margin-bottom:22px}
+.avail b{width:8px;height:8px;border-radius:50%;background:#5ef0a5;display:block}
+.hero h1{font-size:clamp(40px,6vw,72px);font-weight:800}
+.role{font:700 clamp(20px,2.4vw,26px)/1.3 "Plus Jakarta Sans",sans-serif;color:#bfe9ff;margin:14px 0 18px}
+.lead{font-size:17px;max-width:36em;color:#e3f1fb;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:15px;color:#cfe6f7}
+.meta a{text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.meta a:hover{text-decoration:underline}
+.meta svg{width:16px;height:16px;opacity:.85}
+.devices{position:relative;align-self:stretch;min-height:440px}
+.devices svg{position:absolute;inset:0;width:100%;height:100%}
+.float{animation:fl 6s ease-in-out infinite}
+.float.b{animation-delay:-3s}
+@keyframes fl{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.float{animation:none}html{scroll-behavior:auto}}
+/* stats */
+.stats{background:var(--panel);border-bottom:1px solid var(--line);padding:26px max(5vw,16px)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stat b{display:block;font:800 clamp(26px,3vw,36px)/1.1 "Plus Jakarta Sans",sans-serif;color:light-dark(var(--blue),var(--sky))}
+.stat span{font-size:14px;color:var(--mute)}
+/* sections */
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.sh h2{font-size:clamp(30px,3.6vw,44px)}
+.sh p{margin:0;color:var(--mute);max-width:34em}
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.about p{font-size:17px;margin:0 0 16px}
+.focus{display:grid;gap:10px}
+.focus div{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.focus svg{width:24px;height:24px;flex:none;color:var(--blue);margin-top:2px}
+:root[data-theme=dark] .focus svg{color:var(--sky)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .focus svg{color:var(--sky)}}
+.focus h3{font-size:16px;margin-bottom:2px}
+.focus p{font-size:14px;color:var(--mute);margin:0}
+/* skills */
+.skills{background:var(--panel)}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.sk>div{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px}
+.sk h3{font-size:16px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13.5px;padding:4px 10px;border-radius:99px;background:light-dark(#e6f3fc,#16304a);color:light-dark(#03467d,#cde9fb)}
+/* experience */
+.tl{display:grid;gap:0;border-left:2px solid var(--line);margin-left:8px}
+.job{position:relative;padding:0 0 36px 32px;display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:8px 32px}
+.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:-9px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid var(--sky)}
+.job .when{font-weight:600;color:light-dark(var(--blue),var(--sky));white-space:nowrap}
+.job .where{font-size:14px;color:var(--mute)}
+.job h3{font-size:21px}
+.job .co{font-weight:600;margin:2px 0 10px}
+.job ul{margin:0;padding-left:20px}
+.job li{margin-bottom:6px}
+/* projects */
+.projects{background:var(--panel)}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:20px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.card.big{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:start}
+.thumb{width:96px;aspect-ratio:9/16;border-radius:16px;background:#0d1b2a;padding:5px}
+.thumb svg{width:100%;height:100%;display:block;border-radius:12px}
+.card h3{font-size:20px}
+.tags{font-size:13.5px;color:var(--mute);margin:4px 0 10px}
+.card ul{margin:0;padding-left:20px}
+.card li{margin-bottom:5px}
+.card p{margin:0}
+.oss{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#fff;background:var(--blue);padding:3px 10px;border-radius:99px;margin-bottom:8px}
+.card a.more{font-weight:600;color:light-dark(var(--blue),var(--sky));text-decoration:none;font-size:15px;margin-top:6px;display:inline-block}
+.card a.more:hover{text-decoration:underline}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
+.grid4 .card{padding:20px;gap:6px}
+.grid4 h3{font-size:17px}
+.dom{font-size:13px;font-weight:600;color:var(--coral)}
+/* education */
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.edu div{border-top:3px solid var(--sky);padding-top:16px}
+.edu h3{font-size:19px;margin-bottom:6px}
+.edu p{margin:0;color:var(--mute)}
+/* contact */
+.contact{background:var(--deep);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.contact h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:14px}
+.contact p{color:#d7ebf9;font-size:17px;margin:0 0 24px;max-width:32em}
+.clist{display:grid;gap:10px}
+.crow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 12px}
+.crow .ic{width:44px;height:44px;border-radius:11px;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.crow .ic svg{width:20px;height:20px}
+.crow small{display:block;font-size:13px;color:#a9d3ef}
+.crow a,.crow span.v{font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.crow a:hover{text-decoration:underline}
+.copy{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.12)}
+footer{background:light-dark(#013f73,#071019);color:#bcd6ea;font-size:14px;padding:22px max(5vw,16px)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media(max-width:900px){
+.hero .wrap,.about,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+.devices{order:2;aspect-ratio:1.5;min-height:0;max-height:440px;margin-inline:-16px}
+.intro{padding-bottom:8px}
+.feat{grid-template-columns:minmax(0,1fr)}
+.job{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:720px){.links{display:none}.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.edu{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+.hero .wrap{display:flex;flex-direction:column;align-items:stretch}
+.devices{order:0;aspect-ratio:1.35;margin-top:-8px}
+.intro{order:1;padding-bottom:40px}
+.card.big{grid-template-columns:minmax(0,1fr)}
+.thumb{width:84px}
+.crow{grid-template-columns:44px minmax(0,1fr)}.crow .copy{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 5h18v14H3zM3 6l9 7 9-7"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M4 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM2.5 9h3v12h-3zM9 9h3v1.7c.5-.9 1.7-2 3.6-2 3.7 0 4.4 2.4 4.4 5.6V21h-3v-6c0-1.5 0-3.4-2-3.4s-2.4 1.6-2.4 3.3V21H9z"/></symbol>
+<symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6 2h8l5 5v15H6zM14 2v5h5M9 13h7M9 17h7"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3 2 8l10 5 10-5zM2 13l10 5 10-5M2 18l10 5 10-5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 13l2 2M14 4c3-1 6-1 6-1s0 3-1 6l-7 7-4-4z"/><circle cx="15.5" cy="8.5" r="1.5" fill="currentColor"/></symbol>
+</svg>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><i>PM</i>Prateek Maurya</a>
+    <div class="links">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    </div>
+    <a class="btn pri" href="Prateek_Maurya_Resume.pdf" target="_blank" rel="noopener" style="min-height:40px;padding:8px 16px"><svg><use href="#i-doc"/></svg>Resume</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div class="intro">
+      <div class="avail"><b></b>Based in Noida, India</div>
+      <h1>Prateek Kumar Maurya</h1>
+      <p class="role">Senior Flutter Developer for Android, iOS and macOS</p>
+      <p class="lead">5+ years shipping production cross-platform apps with Flutter and Dart, across fintech, payments, cloud storage, health and fitness, and family safety. I build with Clean Architecture and BLoC, and I've delivered end-to-end encryption, background services and AI features powered by RAG.</p>
+      <div class="cta">
+        <a class="btn pri" href="Prateek_Maurya_Resume.pdf" target="_blank" rel="noopener"><svg><use href="#i-doc"/></svg>View resume</a>
+        <a class="btn ghost" href="#contact"><svg><use href="#i-mail"/></svg>Contact me</a>
+      </div>
+      <div class="meta">
+        <a href="mailto:prateekm26@gmail.com"><svg><use href="#i-mail"/></svg>prateekm26@gmail.com</a>
+        <a href="https://www.linkedin.com/in/prateek-maurya" target="_blank" rel="noopener"><svg><use href="#i-in"/></svg>LinkedIn</a>
+        <a href="https://github.com/prateekm26" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub</a>
+      </div>
+    </div>
+    <div class="devices" aria-label="Illustration of app screens from Myweb, Adapt Aware and Fitearn" role="img">
+      <svg viewBox="0 0 560 500" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13B9FD" stop-opacity=".35"/><stop offset="1" stop-color="#13B9FD" stop-opacity="0"/></linearGradient>
+          <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef6fc"/></linearGradient>
+          <linearGradient id="map" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9efe1"/><stop offset="1" stop-color="#c7e4f4"/></linearGradient>
+          <clipPath id="c1"><rect x="0" y="0" width="160" height="320" rx="18"/></clipPath>
+          <clipPath id="c2"><rect x="0" y="0" width="300" height="196" rx="8"/></clipPath>
+        </defs>
+        <circle cx="300" cy="260" r="230" fill="url(#glow)"/>
+        <path d="M0 470 Q280 420 560 470 V500 H0z" fill="#013f73" opacity=".6"/>
+        <!-- macOS window: Myweb -->
+        <g transform="translate(130 40)">
+          <rect x="6" y="10" width="300" height="230" rx="12" fill="#00284d" opacity=".45"/>
+          <rect width="300" height="226" rx="12" fill="#0d1b2a"/>
+          <circle cx="16" cy="15" r="4.5" fill="#FF6F59"/><circle cx="30" cy="15" r="4.5" fill="#ffc94a"/><circle cx="44" cy="15" r="4.5" fill="#5ef0a5"/>
+          <g transform="translate(0 30)" clip-path="url(#c2)">
+            <rect width="300" height="196" fill="url(#scr)"/>
+            <rect width="78" height="196" fill="#e2eef8"/>
+            <rect x="12" y="14" width="44" height="8" rx="4" fill="#02569B"/>
+            <g fill="#9fb8cc"><rect x="12" y="36" width="52" height="6" rx="3"/><rect x="12" y="52" width="40" height="6" rx="3"/><rect x="12" y="68" width="48" height="6" rx="3"/></g>
+            <rect x="12" y="150" width="54" height="30" rx="8" fill="#02569B"/>
+            <path d="M24 165l5-5 5 5m-5-5v10" stroke="#fff" stroke-width="2" fill="none"/>
+            <text x="38" y="169" font-size="8" fill="#fff" font-family="Inter,sans-serif">Ask</text>
+            <g id="row">
+              <rect x="92" y="16" width="196" height="30" rx="8" fill="#fff" stroke="#dbe5ee"/>
+              <rect x="100" y="23" width="16" height="16" rx="4" fill="#13B9FD"/>
+              <rect x="124" y="25" width="90" height="5" rx="2.5" fill="#0d1b2a" opacity=".7"/>
+              <rect x="124" y="34" width="54" height="4" rx="2" fill="#9fb8cc"/>
+              <path d="M268 27h8v8h-8zM270 27v-2.5a2 2 0 0 1 4 0V27" stroke="#02569B" stroke-width="1.6" fill="none"/>
+            </g>
+            <use href="#row" y="38"/><use href="#row" y="76"/><use href="#row" y="114"/>
+          </g>
+        </g>
+        <!-- phone: Adapt Aware -->
+        <g transform="translate(10 140)">
+          <g class="float">
+            <rect x="8" y="12" width="172" height="336" rx="26" fill="#00284d" opacity=".45"/>
+            <rect width="172" height="336" rx="26" fill="#0d1b2a"/>
+            <g transform="translate(6 8)" clip-path="url(#c1)">
+              <rect width="160" height="320" fill="url(#map)"/>
+              <path d="M0 90 L160 60 M30 0 L70 320 M0 230 L160 190 M120 0 L105 320" stroke="#fff" stroke-width="9"/>
+              <path d="M0 150 Q80 120 160 140" stroke="#fff" stroke-width="5" fill="none"/>
+              <circle cx="80" cy="150" r="34" fill="#13B9FD" opacity=".18"/>
+              <circle cx="80" cy="150" r="9" fill="#02569B" stroke="#fff" stroke-width="3"/>
+              <g fill="#FF6F59"><path d="M38 96a8 8 0 1 1 16 0c0 6-8 13-8 13s-8-7-8-13z"/><path d="M118 214a8 8 0 1 1 16 0c0 6-8 13-8 13s-8-7-8-13z"/></g>
+              <path d="M112 74a8 8 0 1 1 16 0c0 6-8 13-8 13s-8-7-8-13z" fill="#1fae6a"/>
+              <rect x="10" y="12" width="140" height="28" rx="14" fill="#fff"/>
+              <rect x="22" y="23" width="70" height="6" rx="3" fill="#9fb8cc"/>
+              <rect x="0" y="250" width="160" height="70" fill="#fff"/>
+              <circle cx="80" cy="284" r="24" fill="#FF6F59"/>
+              <text x="80" y="289" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans,Inter,sans-serif">SOS</text>
+            </g>
+            <rect x="62" y="12" width="48" height="10" rx="5" fill="#0d1b2a"/>
+          </g>
+        </g>
+        <!-- phone: Fitearn -->
+        <g transform="translate(375 120)"><g class="float b">
+          <rect x="8" y="12" width="172" height="336" rx="26" fill="#00284d" opacity=".45"/>
+          <rect width="172" height="336" rx="26" fill="#0d1b2a"/>
+          <g transform="translate(6 8)" clip-path="url(#c1)">
+            <rect width="160" height="320" fill="url(#scr)"/>
+            <rect x="16" y="30" width="80" height="9" rx="4.5" fill="#0d1b2a" opacity=".8"/>
+            <rect x="16" y="46" width="52" height="6" rx="3" fill="#9fb8cc"/>
+            <g transform="translate(80 128)" fill="none" stroke-linecap="round">
+              <circle r="46" stroke="#e2eef8" stroke-width="12"/>
+              <circle r="46" stroke="#02569B" stroke-width="12" stroke-dasharray="210 289" transform="rotate(-90)"/>
+              <circle r="30" stroke="#e2eef8" stroke-width="10"/>
+              <circle r="30" stroke="#13B9FD" stroke-width="10" stroke-dasharray="140 189" transform="rotate(-90)"/>
+              <circle r="16" stroke="#ffe0da" stroke-width="8"/>
+              <circle r="16" stroke="#FF6F59" stroke-width="8" stroke-dasharray="70 100" transform="rotate(-90)"/>
+            </g>
+            <g transform="translate(16 196)">
+              <rect width="128" height="40" rx="10" fill="#fff" stroke="#dbe5ee"/>
+              <rect x="10" y="10" width="20" height="20" rx="6" fill="#02569B"/>
+              <rect x="38" y="12" width="60" height="6" rx="3" fill="#0d1b2a" opacity=".7"/>
+              <rect x="38" y="23" width="40" height="5" rx="2.5" fill="#9fb8cc"/>
+            </g>
+            <g transform="translate(16 244)">
+              <rect width="128" height="40" rx="10" fill="#fff" stroke="#dbe5ee"/>
+              <rect x="10" y="10" width="20" height="20" rx="6" fill="#13B9FD"/>
+              <rect x="38" y="12" width="70" height="6" rx="3" fill="#0d1b2a" opacity=".7"/>
+              <rect x="38" y="23" width="34" height="5" rx="2.5" fill="#9fb8cc"/>
+            </g>
+          </g>
+          <rect x="62" y="12" width="48" height="10" rx="5" fill="#0d1b2a"/>
+        </g></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="stats" aria-label="At a glance">
+  <div class="wrap">
+    <div class="stat"><b>5+ years</b><span>building production Flutter apps</span></div>
+    <div class="stat"><b>3 platforms</b><span>Android, iOS and macOS</span></div>
+    <div class="stat"><b>7 key projects</b><span>across fintech, health, safety and more</span></div>
+    <div class="stat"><b>2 open source</b><span>a pub.dev package and a JetBrains plugin</span></div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <div class="sh"><h2>About me</h2></div>
+      <p>I'm a Senior Flutter Developer with 5+ years of experience shipping production cross-platform apps for Android, iOS and macOS with Flutter and Dart. I specialize in Clean Architecture, BLoC state management, offline-first storage, background services and end-to-end encryption.</p>
+      <p>I've delivered apps in fintech, payments, cloud storage, health and fitness, and family safety, and built AI features with Retrieval-Augmented Generation (RAG) and the OpenAI API. I also publish open-source work, including a Flutter logging package on pub.dev and a JetBrains Marketplace plugin.</p>
+      <p>I partner with backend, DevOps and product teams to ship reliable releases to the App Store and Google Play through CI/CD.</p>
+    </div>
+    <div class="focus">
+      <div><svg><use href="#i-layers"/></svg><span><h3>Scalable architecture</h3><p>Clean Architecture, MVVM, SOLID and Server-Driven UI.</p></span></div>
+      <div><svg><use href="#i-lock"/></svg><span><h3>Security and reliability</h3><p>End-to-end file encryption, background services and background location.</p></span></div>
+      <div><svg><use href="#i-spark"/></svg><span><h3>AI features</h3><p>RAG, the OpenAI API and prompt engineering.</p></span></div>
+      <div><svg><use href="#i-rocket"/></svg><span><h3>Release delivery</h3><p>CI/CD, App Store Connect and Google Play Console.</p></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band skills" id="skills">
+  <div class="wrap">
+    <div class="sh"><h2>Technical skills</h2><p>The tools I use to take apps from first commit to the store.</p></div>
+    <div class="sk" id="sk"></div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <div class="sh"><h2>Experience</h2><p>Two product companies in Noida, building Flutter apps end to end.</p></div>
+    <div class="tl">
+      <article class="job">
+        <div><div class="when">Jan 2024 – Present</div><div class="where">Noida, India</div></div>
+        <div>
+          <h3>Software Engineer L2 (Flutter)</h3>
+          <div class="co">Quokka Labs LLP</div>
+          <ul>
+            <li>Lead development of complex, high-performance cross-platform Flutter apps for Android, iOS and macOS.</li>
+            <li>Built background services and processing workflows, including real-time location tracking while the app runs in the background.</li>
+            <li>Optimized app performance and reliability across Android, iOS and macOS.</li>
+            <li>Collaborate with backend, DevOps and product teams to ship production features in Agile sprints.</li>
+            <li>Build, test and publish releases through App Store Connect and Google Play Console.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <div><div class="when">Aug 2021 – Jan 2024</div><div class="where">Noida, India</div></div>
+        <div>
+          <h3>Software Engineer (Flutter)</h3>
+          <div class="co">Appventurez Mobitech Pvt. Ltd.</div>
+          <ul>
+            <li>Developed production Flutter apps with REST API integrations, using BLoC, Provider and setState for state management.</li>
+            <li>Integrated payment and communication SDKs, including Stripe, HyperPay and Agora voice/video.</li>
+            <li>Implemented Firebase services: Cloud Firestore, Firebase Storage and FCM push notifications.</li>
+            <li>Integrated Google, Apple and Facebook sign-in and delivered features end to end.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band projects" id="projects">
+  <div class="wrap">
+    <div class="sh"><h2>Projects</h2><p>Production apps and open-source tools I've built.</p></div>
+    <div class="feat">
+      <article class="card big">
+        <div class="thumb" aria-hidden="true"><svg viewBox="0 0 90 160"><rect width="90" height="160" fill="#eef6fc"/><rect x="8" y="12" width="40" height="6" rx="3" fill="#02569B"/><g fill="#fff" stroke="#dbe5ee"><rect x="8" y="30" width="74" height="22" rx="5"/><rect x="8" y="58" width="74" height="22" rx="5"/><rect x="8" y="86" width="74" height="22" rx="5"/></g><g fill="#13B9FD"><rect x="13" y="35" width="12" height="12" rx="3"/><rect x="13" y="63" width="12" height="12" rx="3"/><rect x="13" y="91" width="12" height="12" rx="3"/></g><g stroke="#02569B" stroke-width="1.4" fill="none"><path d="M70 39h6v6h-6zM71.5 39v-2a1.5 1.5 0 0 1 3 0v2"/><path d="M70 67h6v6h-6zM71.5 67v-2a1.5 1.5 0 0 1 3 0v2"/><path d="M70 95h6v6h-6zM71.5 95v-2a1.5 1.5 0 0 1 3 0v2"/></g><rect x="8" y="124" width="74" height="24" rx="12" fill="#02569B"/><path d="M40 136l3-6 3 6-3 3z" fill="#fff"/></svg></div>
+        <div>
+          <h3>Myweb, cloud storage and AI app</h3>
+          <div class="tags">Flutter · Dart · iOS · Android · macOS</div>
+          <ul>
+            <li>Built a cross-platform cloud storage app for iOS, Android and macOS with end-to-end file encryption.</li>
+            <li>Implemented background processing so long-running file operations continue reliably.</li>
+            <li>Implemented Retrieval-Augmented Generation (RAG) for intelligent, context-aware retrieval.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="card big">
+        <div class="thumb" aria-hidden="true"><svg viewBox="0 0 90 160"><rect width="90" height="160" fill="#1e1f22"/><rect width="90" height="16" fill="#2b2d30"/><g fill="#6f737a"><rect x="8" y="26" width="40" height="4" rx="2"/><rect x="14" y="36" width="50" height="4" rx="2"/><rect x="14" y="46" width="34" height="4" rx="2"/></g><rect x="6" y="56" width="70" height="20" fill="#13B9FD" opacity=".25"/><g fill="#13B9FD"><rect x="14" y="60" width="46" height="4" rx="2"/><rect x="14" y="68" width="30" height="4" rx="2"/></g><rect x="30" y="82" width="54" height="34" rx="5" fill="#2b2d30" stroke="#43454a"/><rect x="36" y="90" width="40" height="5" rx="2.5" fill="#FF6F59"/><rect x="36" y="101" width="30" height="4" rx="2" fill="#6f737a"/><g transform="translate(45 138)" fill="none" stroke="#13B9FD" stroke-width="2" stroke-linecap="round"><path d="M-12 -5v10M-6 -9v18M0 -5v10M6 -11v22M12 -5v10"/></g></svg></div>
+        <div>
+          <span class="oss">Open source · JetBrains Marketplace</span>
+          <h3>Explain Code Audio, Android Studio and IntelliJ plugin</h3>
+          <div class="tags">Kotlin · IntelliJ Platform SDK · Gradle · OpenAI API</div>
+          <ul>
+            <li>Built and published a JetBrains Marketplace plugin that explains selected code aloud with OpenAI and text-to-speech, supporting 18+ programming languages and 14+ spoken languages, including Hindi, Spanish, French and Chinese.</li>
+            <li>Engineered prompts so explanations read like a senior engineer walking through the code.</li>
+          </ul>
+          <a class="more" href="https://plugins.jetbrains.com/plugin/31218-explain-code-audio" target="_blank" rel="noopener">View on JetBrains Marketplace →</a>
+        </div>
+      </article>
+    </div>
+    <div class="grid4" id="more"></div>
+  </div>
+</section>
+
+<section class="band" id="education">
+  <div class="wrap">
+    <div class="sh"><h2>Education</h2></div>
+    <div class="edu">
+      <div><h3>Master of Computer Applications (MCA)</h3><p>Kamla Nehru Institute of Technology, Sultanpur, U.P. · 2018 – 2021</p></div>
+      <div><h3>Bachelor of Computer Applications (BCA)</h3><p>University of Lucknow, Lucknow, U.P. · 2015 – 2018</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's build your next app</h2>
+      <p>Hiring for a Flutter or mobile engineering role? The fastest way to reach me is by email or LinkedIn, and my full resume is one click away.</p>
+      <div class="cta">
+        <a class="btn pri" href="Prateek_Maurya_Resume.pdf" target="_blank" rel="noopener"><svg><use href="#i-doc"/></svg>View full resume</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/prateek-maurya" target="_blank" rel="noopener"><svg><use href="#i-in"/></svg>Connect on LinkedIn</a>
+      </div>
+    </div>
+    <div class="clist">
+      <div class="crow"><span class="ic"><svg><use href="#i-mail"/></svg></span><span><small>Email</small><a href="mailto:prateekm26@gmail.com">prateekm26@gmail.com</a></span><button class="copy" data-copy="prateekm26@gmail.com">Copy</button></div>
+      <div class="crow"><span class="ic"><svg><use href="#i-phone"/></svg></span><span><small>Phone</small><a href="tel:+918299445639">+91 82994 45639</a></span><button class="copy" data-copy="+91 8299445639">Copy</button></div>
+      <div class="crow"><span class="ic"><svg><use href="#i-in"/></svg></span><span><small>LinkedIn</small><a href="https://www.linkedin.com/in/prateek-maurya" target="_blank" rel="noopener">linkedin.com/in/prateek-maurya</a></span></div>
+      <div class="crow"><span class="ic"><svg><use href="#i-gh"/></svg></span><span><small>GitHub</small><a href="https://github.com/prateekm26" target="_blank" rel="noopener">github.com/prateekm26</a></span></div>
+      <div class="crow"><span class="ic"><svg><use href="#i-pin"/></svg></span><span><small>Location</small><span class="v">Noida, Uttar Pradesh, India</span></span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Prateek Kumar Maurya · Senior Flutter Developer</span>
+    <span><a href="#top">Back to top ↑</a></span>
+  </div>
+</footer>
+
+<script>
+{
+const skills=[
+ ["Mobile and cross-platform",["Flutter","Dart","Flutter Web","Flutter Desktop (macOS)","Android (Kotlin, Java)","iOS (Swift, basic)"]],
+ ["State management",["BLoC / Cubit","Provider","GetX"]],
+ ["Architecture",["Clean Architecture","MVVM","SOLID","Design Patterns","Server-Driven UI (SDUI)"]],
+ ["APIs and networking",["REST","GraphQL","Dio","Retrofit","WebRTC","Agora (voice/video)"]],
+ ["Firebase and cloud",["Firebase Auth","Cloud Firestore","Firebase Storage","FCM"]],
+ ["Local storage",["Hive","SQLite (sqflite)","ObjectBox","Flutter Secure Storage","Shared Preferences"]],
+ ["Payments and integrations",["Stripe","HyperPay","In-App Purchases","Google Maps","Google Calendar","Google Fit","Apple HealthKit","Google / Apple / Facebook Sign-In"]],
+ ["Security and performance",["End-to-End Encryption","Background Services","Background Location","Performance Optimization"]],
+ ["AI",["RAG","OpenAI API","Prompt Engineering","GitHub Copilot"]],
+ ["Release and delivery",["CI/CD","App Store Connect","Google Play Console"]],
+ ["Tools and process",["Git","GitHub","GitLab","Bitbucket","Android Studio","Xcode","VS Code","Jira","Agile / Scrum","Code Reviews","Task Estimation"]]
+];
+document.getElementById('sk').innerHTML=skills.map(([h,l])=>`<div><h3>${h}</h3><div class="chips">${l.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+const more=[
+ ["Family safety","Adapt Aware","Flutter · BLoC","Built real-time location sharing, emergency SOS, and nearby threat and safe-haven alerts. Created and published the open-source ql_logger_flutter package on pub.dev for app logging.",["https://pub.dev/packages/ql_logger_flutter","View ql_logger_flutter on pub.dev →"]],
+ ["Health and fitness","Fitearn Meditate","Flutter · Provider · Google Fit · Apple HealthKit","Built personalized workout plans and challenges by fitness level, health-data sync (steps, calories), social feed and e-commerce."],
+ ["Fintech","PayMasta","Flutter · Provider","Built Early Wage Access (EWA), bill payment and mobile recharge flows."],
+ ["Promotional campaign","Snackback (PepsiCo)","Flutter · Provider","Built proof-of-purchase upload and prize campaign entry flows."],
+ ["Sports and events","Are You In?","Flutter · Provider","Built event creation, stadium booking, friend invitations and ticket purchase flows."]
+];
+document.getElementById('more').innerHTML=more.map(([d,t,g,p,l])=>`<article class="card"><span class="dom">${d}</span><h3>${t}</h3><div class="tags">${g}</div><p>${p}</p>${l?`<a class="more" href="${l[0]}" target="_blank" rel="noopener">${l[1]}</a>`:''}</article>`).join('');
+for(const b of document.querySelectorAll('.copy')){
+ b.addEventListener('click',async()=>{
+  const t=b.textContent;
+  try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied';}catch(e){b.textContent='Select to copy';}
+  setTimeout(()=>{b.textContent=t},1800);
+ });
+}
+}
+</script>
+</body>
+</html>
